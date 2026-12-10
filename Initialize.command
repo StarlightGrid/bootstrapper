@@ -2,10 +2,18 @@
 # Starlight Grid bootstrapper: Initialize (macOS). Double-click to run.
 # Every Starlight Grid repository has an Initialize.command (Charter 2.16).
 # Prints every step, asks before installing anything, never touches a secret.
-# Usage: "Initialize.command" [--check]   (--check only runs the checks, changes nothing)
+# Usage: "Initialize.command" [--check] [--maintainer]
+#   --check       only runs the checks, changes nothing
+#   --maintainer  passed on to the setup wizard: adds the brand owner's from-scratch steps
 
 CHECK_ONLY=0
-[ "$1" = "--check" ] && CHECK_ONLY=1
+WIZARD_ARGS=""
+for a in "$@"; do
+  case "$a" in
+    --check) CHECK_ONLY=1 ;;
+    --maintainer) WIZARD_ARGS="--maintainer" ;;
+  esac
+done
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck disable=SC1091
@@ -110,5 +118,6 @@ say "Starting the setup wizard (on this computer only)"
 [ -x "$WIZARD_DIR/Initialize.command" ] || fail "setup-wizard has no Initialize.command to start."
 [ -n "$STARLIGHT_LOGGING" ] && note "Log of this run: $STARLIGHT_LOG"
 unset STARLIGHT_LOGGING STARLIGHT_LOG
-if [ -e /dev/fd/3 ]; then exec "$WIZARD_DIR/Initialize.command" >&3 2>&3 3>&-; fi
-exec "$WIZARD_DIR/Initialize.command"
+# shellcheck disable=SC2086  # WIZARD_ARGS is empty or one fixed word
+if [ -e /dev/fd/3 ]; then exec "$WIZARD_DIR/Initialize.command" $WIZARD_ARGS >&3 2>&3 3>&-; fi
+exec "$WIZARD_DIR/Initialize.command" $WIZARD_ARGS

@@ -49,7 +49,7 @@ The full design is in [`setup-wizard/docs/DESIGN.md`](https://github.com/Starlig
 | File | Purpose |
 | :--- | :--- |
 | `LICENSE` | MIT. You may use, change, and share this freely. |
-| `Initialize.command` | The launcher. Run it with `--check` from a terminal to test your machine without changing anything. |
+| `Initialize.command` | The launcher. Run it with `--check` from a terminal to test your machine without changing anything. Add `--maintainer` if you own the brand and are building everything from scratch: it is passed on to the setup wizard. |
 | `wizard.version` | The pinned `setup-wizard` release (tag and commit). The launcher refuses to run a wizard that does not match. |
 | `upstream.conf` | Where the launcher fetches `setup-wizard` from. A fork changes this to point at its own organization. |
 | `.gitignore` | Keeps secrets, per-person settings and `logs/` out of git. |
