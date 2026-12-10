@@ -1,0 +1,4 @@
+# Pinned release of setup-wizard that this bootstrapper installs (Charter 2.15, design section 3).
+# Both values are filled in when the wizard's first release is tagged. Until then the launcher stops with a clear message.
+TAG=UNRELEASED
+COMMIT=UNRELEASED
